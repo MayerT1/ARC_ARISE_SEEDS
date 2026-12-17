@@ -37,7 +37,7 @@ The [Stakeholder Mapping Worksheet](https://docs.google.com/spreadsheets/d/1EHsl
   * \[ \] Regional / Multi-County / Statewide Scope  
       
 * **1.2 (Primary Role & Decision Type — Needs Assessment Step 1):** In your current role, how do you primarily engage with land use,   
-* conservation, or economic development in the corridor? *(Select one primary role)*  
+  conservation, or economic development in the corridor? *(Select one primary role)*  
   * ( ) **Decision-maker / Policy Actor** (zoning, municipal budgets, permitting, county/state policy)  
   * ( ) **Funder / Financial Partner** (grants, ARC/federal programs, philanthropy, capital allocation)  
   * ( ) **Implementing Partner** (parks, land trusts, utilities, conservation districts, trail construction)  
