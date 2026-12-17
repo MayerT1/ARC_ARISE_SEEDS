@@ -104,7 +104,7 @@ The [Stakeholder Mapping Worksheet](https://docs.google.com/spreadsheets/d/1EHsl
   corridor? *(Select up to 3\)*  
   * \[ \] Accommodation & Food Services (lodging, restaurants, outfitters)  
   * \[ \] Retail Trade & Local Artisans / Farm Stands  
-  * \[ \] Agriculture, Forestry & Agritourism  
+  * \[ \] Agriculture, Forestry 
   * \[ \] Real Estate, Construction & Land Development  
   * \[ \] Arts, Entertainment & Heritage/Event Tourism  
       
