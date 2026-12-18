@@ -1,0 +1,580 @@
+{
+ "version": 1,
+ "status": "draft for review",
+ "items": [
+  {
+   "id": "greenbelt",
+   "q": "What is a greenbelt corridor?",
+   "a": "A connected strip of trails, parks, forest, farmland and river land that people and wildlife can move along. This project plans one across 12 counties in Alabama and Tennessee.",
+   "for": [
+    "map"
+   ],
+   "also": [
+    "What is this project about?",
+    "What is SEEDS?",
+    "what does corridor mean"
+   ]
+  },
+  {
+   "id": "new_trail",
+   "q": "Does this mean building a brand new trail everywhere?",
+   "a": "No. The idea is to build as little new trail as possible and join up the trails that already exist.",
+   "for": [
+    "map"
+   ],
+   "also": [
+    "How much new trail will be built?"
+   ]
+  },
+  {
+   "id": "how_draw",
+   "q": "How do I draw my route?",
+   "a": "Choose Route, then click the map to drop points. A line joins them. Double-click, or press Finish line, to end it. Choose Move or edit to drag a point. Undo takes back your last step.",
+   "for": [
+    "map"
+   ],
+   "also": [
+    "How do I delete a point?",
+    "I made a mistake on the map",
+    "how to finish the line"
+   ]
+  },
+  {
+   "id": "priority_area",
+   "q": "What is a priority or avoid area?",
+   "a": "A priority area is a place you think the greenbelt should reach or protect. An avoid area is a place it should stay away from. Click around the edge to draw the shape.",
+   "for": [
+    "map"
+   ],
+   "also": [
+    "How do I draw an area?",
+    "mark places to stay away from"
+   ]
+  },
+  {
+   "id": "right_route",
+   "q": "Is there a right answer for the route?",
+   "a": "No. We want the route you would choose, based on what you know. Differences between people are useful to the discussion.",
+   "for": [
+    "map"
+   ],
+   "also": [
+    "What if my route is wrong?",
+    "I do not know the area well"
+   ]
+  },
+  {
+   "id": "change_map",
+   "q": "Can I change my map later?",
+   "a": "Yes. After you submit it, choose Edit my map. Both the earlier and the new version are kept.",
+   "for": [
+    "map"
+   ],
+   "also": [
+    "I want to redo my route"
+   ]
+  },
+  {
+   "id": "who_sees",
+   "q": "Who will see my map?",
+   "a": "The facilitator can see maps as they are drawn and may put them on the room screen. Each shows a letter, such as Person C, not a name. The written notes are hidden unless the facilitator turns them on.",
+   "for": [
+    "map"
+   ],
+   "also": [
+    "Is this anonymous?",
+    "Is my name shown?",
+    "privacy of my answers"
+   ]
+  },
+  {
+   "id": "suggest",
+   "q": "What does the suggested route do?",
+   "a": "It finds a low-cost path between the start and end of your line, following existing trails where it can. It is only a comparison. You can ignore it or copy it.",
+   "for": [
+    "map"
+   ],
+   "also": [
+    "How does the route optimizer work?",
+    "What are the hexagons?",
+    "automatic route"
+   ]
+  },
+  {
+   "id": "tcc",
+   "q": "What is tree canopy cover?",
+   "a": "The share of the ground shaded by trees when seen from above, from 0% (open field) to 100% (closed forest).",
+   "for": [
+    "map",
+    "q1_3"
+   ],
+   "also": [
+    "What does TCC mean?",
+    "percent canopy",
+    "tree height"
+   ]
+  },
+  {
+   "id": "ndvi",
+   "q": "What is NDVI?",
+   "a": "A measure of how green and dense the plants are, worked out from aerial photos. Dark green means thick vegetation. Pale means bare ground, pavement or water.",
+   "for": [
+    "map",
+    "q1_3"
+   ],
+   "also": [
+    "plant greenness",
+    "vegetation index"
+   ]
+  },
+  {
+   "id": "ai_layer",
+   "q": "What is the Geo-AI suitability layer?",
+   "a": "A computer model compared all land in the region with land that is already protected. High scores mark unprotected places that look similar. It is a hint, not a decision.",
+   "for": [
+    "map"
+   ],
+   "also": [
+    "random forest model",
+    "What is the AI doing on the map?"
+   ]
+  },
+  {
+   "id": "zoning",
+   "q": "What is zoning?",
+   "a": "Local rules about what can be built where, such as homes, shops, farms or industry. Not every county has zoning.",
+   "for": [
+    "map",
+    "q2_3"
+   ],
+   "also": [
+    "Why is there no zoning layer for my county?"
+   ]
+  },
+  {
+   "id": "eo",
+   "q": "What is Earth Observation data?",
+   "a": "Maps and measurements made from satellites and aircraft, such as forest cover, land use and terrain.",
+   "for": [
+    "q1_3"
+   ],
+   "also": [
+    "What does EO mean?",
+    "land-cover dataset",
+    "satellite data"
+   ]
+  },
+  {
+   "id": "cycle",
+   "q": "What is a planning cycle?",
+   "a": "How far ahead you normally plan and budget: a few months, one budget year, or a long-range plan of 3 to 10 years.",
+   "for": [
+    "q1_3"
+   ],
+   "also": []
+  },
+  {
+   "id": "data_gaps",
+   "q": "What is meant by data gaps?",
+   "a": "Information you need for decisions but cannot get, or cannot trust. For example, land values by parcel or visitor counts.",
+   "for": [
+    "q1_3"
+   ],
+   "also": [
+    "parcel-level"
+   ]
+  },
+  {
+   "id": "multi_roles",
+   "q": "What if I have more than one role?",
+   "a": "Choose the role you are representing today. You will only see questions for that role.",
+   "for": [
+    "q1_2"
+   ],
+   "also": [
+    "I wear several hats",
+    "Why am I not seeing some questions?"
+   ]
+  },
+  {
+   "id": "role_why",
+   "q": "Why do you need my role?",
+   "a": "It sends you to questions you are likely to know about and skips the rest.",
+   "for": [
+    "q1_2",
+    "q1_2b"
+   ],
+   "also": []
+  },
+  {
+   "id": "many_counties",
+   "q": "I work in several counties. What do I pick?",
+   "a": "In question 1.1, tick every area you serve. Your map covers only the survey you opened.",
+   "for": [
+    "q1_1"
+   ],
+   "also": [
+    "statewide organization",
+    "regional organization"
+   ]
+  },
+  {
+   "id": "distressed",
+   "q": "What do distressed, at-risk and transitional mean?",
+   "a": "They are yearly labels from the Appalachian Regional Commission for how a county’s economy is doing, based on jobs, income and poverty. Distressed is the weakest of the three, then at-risk, then transitional.",
+   "for": [
+    "q2_1",
+    "q3_3"
+   ],
+   "also": [
+    "ARC status",
+    "transitional county"
+   ]
+  },
+  {
+   "id": "sprawl",
+   "q": "What is urban sprawl?",
+   "a": "Homes and businesses spreading outward into farmland and forest, usually at low density.",
+   "for": [
+    "q2_1",
+    "q2_3",
+    "q4_4"
+   ],
+   "also": [
+    "competing landscapes"
+   ]
+  },
+  {
+   "id": "stormwater",
+   "q": "What is stormwater mitigation?",
+   "a": "Ways to slow, soak up or clean rainwater runoff so it causes less flooding and pollution. A watershed is all the land that drains to the same stream or river.",
+   "for": [
+    "q2_1"
+   ],
+   "also": [
+    "watershed protection"
+   ]
+  },
+  {
+   "id": "match",
+   "q": "What is grant matching capacity?",
+   "a": "Money or staff time an organization can put up as its share of a grant. Many grants require it.",
+   "for": [
+    "q2_2"
+   ],
+   "also": [
+    "What counts as a budget allocation?",
+    "matching funds"
+   ]
+  },
+  {
+   "id": "commit",
+   "q": "Am I committing my organization to pay?",
+   "a": "No. This is an estimate for planning. It does not bind you or your organization.",
+   "for": [
+    "q2_2",
+    "q5_2"
+   ],
+   "also": [
+    "Is this binding?",
+    "Will I be charged?"
+   ]
+  },
+  {
+   "id": "no_budget",
+   "q": "I do not know the exact budget. What should I do?",
+   "a": "Give your best estimate by choosing a range, or skip the question.",
+   "for": [
+    "q2_2",
+    "q2_4"
+   ],
+   "also": [
+    "I do not have the numbers"
+   ]
+  },
+  {
+   "id": "nodes",
+   "q": "What are planned nodes?",
+   "a": "Places chosen for activity, such as trailheads, parks and town centers, so that growth gathers there instead of spreading out.",
+   "for": [
+    "q2_3"
+   ],
+   "also": []
+  },
+  {
+   "id": "tax_base",
+   "q": "What is the tax base?",
+   "a": "The total value of property and sales that a city or county can tax. When it grows, tax receipts can grow without raising rates.",
+   "for": [
+    "q2_4",
+    "q1_3"
+   ],
+   "also": [
+    "tax receipts",
+    "net percentage change"
+   ]
+  },
+  {
+   "id": "gdp_worker",
+   "q": "What is GDP per worker?",
+   "a": "The value of goods and services produced, divided by the number of workers. Higher means each worker produces more value.",
+   "for": [
+    "q3_1"
+   ],
+   "also": [
+    "What does GDP mean?"
+   ]
+  },
+  {
+   "id": "sector",
+   "q": "What is an economic sector?",
+   "a": "A group of similar businesses, such as restaurants and lodging, farming, or construction.",
+   "for": [
+    "q3_1"
+   ],
+   "also": []
+  },
+  {
+   "id": "visitor",
+   "q": "Who counts as an out-of-county visitor?",
+   "a": "Anyone who lives outside your county and comes for a day or longer. Count both day trips and overnight stays.",
+   "for": [
+    "q3_2"
+   ],
+   "also": [
+    "tourist",
+    "daily expenditure"
+   ]
+  },
+  {
+   "id": "supply_chain",
+   "q": "What is a supply chain?",
+   "a": "The chain of businesses that get a product to a customer: farm, processor, distributor, shop. A “ripple effect” is when one business’s sales lead to sales for the others.",
+   "for": [
+    "q3_3",
+    "q1_3"
+   ],
+   "also": [
+    "multiplier",
+    "ripple effect",
+    "regional imports"
+   ]
+  },
+  {
+   "id": "fte",
+   "q": "What is FTE?",
+   "a": "Full-time equivalent. It counts jobs by hours worked, so two half-time jobs equal one FTE.",
+   "for": [
+    "q3_4"
+   ],
+   "also": [
+    "full-time equivalent jobs"
+   ]
+  },
+  {
+   "id": "net_change",
+   "q": "What does net change mean?",
+   "a": "Gains minus losses. If 10 jobs are added and 4 are lost, the net change is 6.",
+   "for": [
+    "q3_4",
+    "q2_4"
+   ],
+   "also": []
+  },
+  {
+   "id": "easement",
+   "q": "What is a conservation easement?",
+   "a": "A voluntary legal agreement that limits development on a property. The owner keeps the land and can usually still farm, harvest timber or sell it. Terms differ, so ask a land trust or attorney about a real case.",
+   "for": [
+    "q4_1",
+    "q4_2",
+    "q4_4",
+    "q2_2"
+   ],
+   "also": [
+    "Do I lose my land with an easement?",
+    "Is an easement voluntary?"
+   ]
+  },
+  {
+   "id": "row",
+   "q": "What is a right-of-way?",
+   "a": "Permission for a trail, road or utility line to cross land that belongs to someone else.",
+   "for": [
+    "q4_1",
+    "q4_2"
+   ],
+   "also": [
+    "trail easement",
+    "crossing private land"
+   ]
+  },
+  {
+   "id": "take_land",
+   "q": "Will this take my land?",
+   "a": "This survey does not take or rezone any land. It collects ideas for a plan. A line drawn here has no legal effect.",
+   "for": [
+    "map",
+    "q4_1",
+    "q4_2"
+   ],
+   "also": [
+    "eminent domain",
+    "my property is on the route",
+    "private property"
+   ]
+  },
+  {
+   "id": "agritourism",
+   "q": "What is agritourism?",
+   "a": "Farm income from visitors, such as tours, pick-your-own, farm stays or events. Farm-to-table means selling farm food directly to diners or restaurants.",
+   "for": [
+    "q4_1"
+   ],
+   "also": []
+  },
+  {
+   "id": "hedonic",
+   "q": "What is a hedonic property value premium?",
+   "a": "The part of a property’s price that comes from its surroundings, such as being near a trail or park. It can be positive or negative.",
+   "for": [
+    "q4_3"
+   ],
+   "also": [
+    "property value premium",
+    "land values near trails",
+    "market land value per acre"
+   ]
+  },
+  {
+   "id": "fragmentation",
+   "q": "What is fragmentation?",
+   "a": "Large areas of farm or forest being split into smaller, separate pieces, often by roads or development.",
+   "for": [
+    "q4_4"
+   ],
+   "also": []
+  },
+  {
+   "id": "liability",
+   "q": "What does liability mean here?",
+   "a": "Who is legally responsible if someone is hurt on or near the land. Rules differ by state and situation, so this survey cannot say how they apply to you.",
+   "for": [
+    "q4_4"
+   ],
+   "also": [
+    "trespassing",
+    "am I responsible if someone is hurt"
+   ]
+  },
+  {
+   "id": "wtp",
+   "q": "Why are you asking what I would pay?",
+   "a": "It helps estimate how much people value the corridor, including benefits that have no price tag. It is a “what if” question, not a bill or a vote.",
+   "for": [
+    "q5_2"
+   ],
+   "also": [
+    "What is willingness to pay?",
+    "contingent valuation"
+   ]
+  },
+  {
+   "id": "bid",
+   "q": "Why does my neighbor have a different dollar amount?",
+   "a": "Amounts are assigned in rotation so the study can learn how support changes with cost. Yours says nothing about you.",
+   "for": [
+    "q5_2"
+   ],
+   "also": [
+    "How was this amount chosen?",
+    "random amount"
+   ]
+  },
+  {
+   "id": "household",
+   "q": "Should I answer for my household or my organization?",
+   "a": "Answer for the one you are representing today, and keep to that for both the yes/no and the maximum amount.",
+   "for": [
+    "q5_2"
+   ],
+   "also": []
+  },
+  {
+   "id": "bond",
+   "q": "What is a local conservation bond?",
+   "a": "A way for a local government to borrow money for a project and pay it back over time, usually from taxes.",
+   "for": [
+    "q5_2"
+   ],
+   "also": [
+    "infrastructure bond",
+    "how would it be paid for"
+   ]
+  },
+  {
+   "id": "which_corridor",
+   "q": "Which corridor is the payment question about?",
+   "a": "The full 12-county corridor, not only the route you drew.",
+   "for": [
+    "q5_2"
+   ],
+   "also": []
+  },
+  {
+   "id": "quality",
+   "q": "What is meant by quality of life?",
+   "a": "Health, places for recreation, a cleaner environment, and chances to learn outdoors.",
+   "for": [
+    "q5_1"
+   ],
+   "also": [
+    "environmental upgrading"
+   ]
+  },
+  {
+   "id": "followup",
+   "q": "What happens if I agree to follow-up?",
+   "a": "We keep your email in a separate list and contact you 12 to 24 months after the corridor is built, to compare what happened with what was expected.",
+   "for": [
+    "q5_3"
+   ],
+   "also": [
+    "What will my email be used for?"
+   ]
+  },
+  {
+   "id": "skip",
+   "q": "Can I skip a question?",
+   "a": "Yes. Only the role question is needed, because it decides which questions you see.",
+   "for": [
+    "q1_2"
+   ],
+   "also": [
+    "I do not want to answer",
+    "I do not know the answer",
+    "Do I have to answer everything?"
+   ]
+  },
+  {
+   "id": "data_use",
+   "q": "What happens to my answers?",
+   "a": "Maps and answers from everyone are combined to find shared routes and priorities, and to support the corridor plan and the economic study.",
+   "for": [],
+   "also": [
+    "How will the results be used?",
+    "What is the consensus map?"
+   ]
+  },
+  {
+   "id": "time",
+   "q": "How long does this take?",
+   "a": "Plan on about 10 minutes for the map and 10 minutes for the questions. You can save and return on the same device.",
+   "for": [],
+   "also": [
+    "Can I stop and come back?",
+    "save my progress"
+   ]
+  }
+ ]
+}

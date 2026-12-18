@@ -23,12 +23,14 @@ env:
 
 jobs:
   deploy:
+    # skip the daily run when the tile refresh had nothing to do
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Assemble site
         run: |
           mkdir -p _site
@@ -43,11 +45,23 @@ jobs:
           else
             echo "::warning::$KICKOFF not found (folder names are case-sensitive on the build server)"
           fi
+          # integrated survey  ->  /survey/   (backend and tools stay out of the website)
+          if [ -d integrated_survey ]; then
+            mkdir -p _site/survey
+            cp -r integrated_survey/{index.html,app,config,content,surveys} _site/survey/
+          fi
           find _site -maxdepth 2 -name "*.gs" -delete
           echo "Published:"; find _site -maxdepth 2 -type d | sort
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+      # GitHub sometimes cannot see the uploaded site for a few seconds ("No artifacts named github-pages"), so try twice
       - id: deploy
-        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: ${{ steps.deploy.outcome == 'failure' }}
+        run: sleep 45
+      - id: retry
+        if: ${{ steps.deploy.outcome == 'failure' }}
+        uses: actions/deploy-pages@v5

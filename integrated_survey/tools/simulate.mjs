@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+// Fill a session with made-up people, to rehearse or load test a backend.
+//   node tools/simulate.mjs <backend-url> [session] [survey] [people] [--finish]
+// Use a practice session only: rows are marked "pilot".
+import fs from "node:fs"; import crypto from "node:crypto";
+const [url, session = "demo", survey = "madison-al", n = "30"] = process.argv.slice(2).filter((a) => !a.startsWith("--")), fin = process.argv.includes("--finish");
+if (!url) { console.log("usage: node tools/simulate.mjs <backend-url> [session] [survey] [people] [--finish]"); process.exit(1); }
+const pack = JSON.parse(fs.readFileSync(new URL(`../surveys/${survey}/map.json`, import.meta.url))), pts = [...pack.hubs, ...pack.walkable], times = []; let retries = 0;
+const call = async (b, tries = 6) => { for (let i = 0; ; i++) { const t = Date.now(); try { const r = await (await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(b) })).json(); times.push(Date.now() - t); if (r.ok) return r; if (!r.retry) throw Object.assign(Error(r.error), { final: true }); throw Error(r.error); } catch (e) { if (e.final || i >= tries - 1) throw e; retries++; await new Promise((z) => setTimeout(z, 800 * 2 ** i + Math.random() * 1200)); } } };
+const one = async (i) => { const token = crypto.randomUUID(), R = () => pts[Math.floor(Math.random() * pts.length)], j = await call({ action: "join", session, survey, token }), line = [];
+  const d = (stage) => ({ type: "FeatureCollection", properties: { schema: "seeds-draft-1", stage, version: 1, reasons: ["forest", "existing_trails"].slice(0, 1 + (i % 2)), settings: { layers_on: ["trails", "tcc"].slice(0, 1 + (i % 2)), weights: {} }, metrics: { km: 20 + i, trail_share: 0.4, public_share: 0.2 } }, features: [{ type: "Feature", properties: { id: "1", kind: "route", note: "" }, geometry: { type: "LineString", coordinates: line } }] });
+  for (let k = 0; k < 6; k++) { const p = R(); line.push([p.lon, p.lat]); if (k) await call({ action: "draft", token, draft: d("map") }); await new Promise((z) => setTimeout(z, Math.random() * 300)); }
+  if (i % 5 || fin) { await call({ action: "submit_map", token, draft: d("survey") }); if (i % 3 || fin) await call({ action: "submit_survey", token, track: "ABCD"[i % 4], answers: { q1_2: "decision", q5_1: ["neg", "neu", "pos", "vpos"][i % 4], q5_2_bid: j.bid, q5_2_yes: i % 3 ? "yes" : "no" }, map_version: 1 }); } return j; };
+const t0 = Date.now(), r = await Promise.allSettled(Array.from({ length: +n }, (_, i) => one(i))), ok = r.filter((x) => x.status === "fulfilled"); times.sort((a, b) => a - b);
+console.log({ people: ok.length, failed: r.length - ok.length, letters: new Set(ok.map((x) => x.value.person)).size, bids: ok.reduce((m, x) => ((m[x.value.bid] = (m[x.value.bid] || 0) + 1), m), {}), requests: times.length, retries, median_ms: times[times.length >> 1], slowest_ms: times.at(-1), seconds: (Date.now() - t0) / 1000 }); for (const x of r) if (x.reason) console.log(x.reason.message);

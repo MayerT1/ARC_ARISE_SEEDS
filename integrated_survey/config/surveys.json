@@ -1,0 +1,31 @@
+{
+  "title": "SEEDS Greenbelt Corridor Survey",
+  "status": "pilot",
+  "backend_url": "",
+  "autosave_seconds": 8,
+  "sessions": [
+    {"id": "demo", "label": "Demo / practice"},
+    {"id": "A1", "label": "A1 Huntsville Metro"},
+    {"id": "A2", "label": "A2 East Madison & Paint Rock Valley"},
+    {"id": "A3", "label": "A3 Lake Guntersville & Sand Mountain"},
+    {"id": "A4", "label": "A4 Scottsboro & NE Jackson"},
+    {"id": "T1", "label": "T1 Highland Rim"},
+    {"id": "T2", "label": "T2 South Cumberland"},
+    {"id": "T3", "label": "T3 Sequatchie Valley & Fall Creek"},
+    {"id": "T4", "label": "T4 Caney Fork & Center Hill"}
+  ],
+  "surveys": [
+    {"id": "madison-al", "label": "Madison County, AL", "counties": ["01089"]},
+    {"id": "marshall-al", "label": "Marshall County, AL", "counties": ["01095"]},
+    {"id": "jackson-al", "label": "Jackson County, AL", "counties": ["01071"]},
+    {"id": "franklin-tn", "label": "Franklin County, TN", "counties": ["47051"]},
+    {"id": "coffee-tn", "label": "Coffee County, TN", "counties": ["47031"]},
+    {"id": "grundy-tn", "label": "Grundy County, TN", "counties": ["47061"]},
+    {"id": "marion-tn", "label": "Marion County, TN", "counties": ["47115"]},
+    {"id": "sequatchie-tn", "label": "Sequatchie County, TN", "counties": ["47153"]},
+    {"id": "bledsoe-tn", "label": "Bledsoe County, TN", "counties": ["47007"]},
+    {"id": "van-buren-tn", "label": "Van Buren County, TN", "counties": ["47175"]},
+    {"id": "warren-tn", "label": "Warren County, TN", "counties": ["47177"]},
+    {"id": "dekalb-tn", "label": "DeKalb County, TN", "counties": ["47041"]}
+  ]
+}

@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+// Try everything on one computer with no Google account:  node tools/dev_server.mjs   then open the printed address.
+// Serves the site and runs the real backend/Code.gs against in-memory stand-ins for Drive and Sheets.
+import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import crypto from "node:crypto";
+const ROOT = path.resolve(import.meta.dirname, ".."), PORT = +(process.argv[2] || 8765), props = {}, cache = new Map(), sheets = {}, files = {};
+const iter = (a) => { let i = 0; return { hasNext: () => i < a.length, next: () => a[i++] }; };
+const sheet = (name) => { const v = []; return { v, getName: () => name, setFrozenRows() {}, appendRow: (r) => { v.push([...r]); }, getDataRange: () => ({ getValues: () => { if (!v.length) return [[""]]; const w = Math.max(...v.map((r) => r.length)); return v.map((r) => Array.from({ length: w }, (_, i) => r[i] ?? "")); } }), getRange: (r, c) => ({ setValue: (x) => { v[r - 1][c - 1] = x; }, setValues: (w) => w.forEach((x, i) => { v[r - 1 + i] = [...x]; }) }) }; };
+const book = { getId: () => "sheet1", getName: () => "Integrated_Survey_Responses", getSheetByName: (n) => sheets[n] || null, insertSheet: (n) => (sheets[n] = sheet(n)), getSheets: () => Object.values(sheets), deleteSheet: (s) => delete sheets[s.getName()] };
+const folders = {}; const folder = (id, name) => folders[id] = { id, name, subs: [], files: [], getId: () => id, getName: () => name, getUrl: () => "local:" + id, createFolder(n) { const f = folder(crypto.randomUUID(), n); this.subs.push(f); return f; }, getFoldersByName(n) { return iter(this.subs.filter((f) => f.name === n)); }, getFilesByName(n) { return iter(this.files.filter((f) => f.name === n)); }, createFile(n, t) { const f = { name: n, getUrl: () => "local:" + n, setContent: (x) => { files[n] = x; } }; files[n] = t; this.files.push(f); return f; } };
+const C = { get: (k) => cache.get(k) ?? null, put: (k, v) => { if (String(v).length > 100000) throw Error("cache value too large"); cache.set(k, String(v)); }, remove: (k) => cache.delete(k), getAll: (ks) => Object.fromEntries(ks.filter((k) => cache.has(k)).map((k) => [k, cache.get(k)])) };
+const home = folder("home", "Integrated_Survey");
+const ctx = vm.createContext({ console, PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props[k] ?? null, setProperty: (k, v) => { props[k] = v; }, setProperties: (o) => Object.assign(props, o) }) }, CacheService: { getScriptCache: () => C }, LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+  DriveApp: { getFolderById: (i) => folders[i], getFileById: () => ({ getParents: () => iter([home]) }) }, SpreadsheetApp: { getActiveSpreadsheet: () => book, openById: () => book, flush() {} }, Utilities: { getUuid: () => crypto.randomUUID() },
+  ContentService: { MimeType: { JSON: "json" }, createTextOutput: (t) => ({ t, setMimeType() { return this; } }) } });
+vm.runInContext(fs.readFileSync(path.join(ROOT, "backend/Code.gs"), "utf8"), ctx); ctx.setup(); ctx.setup(); props.PASSCODE = "practice"; if (process.env.SHOW) console.log(JSON.stringify({ tabs: Object.keys(sheets), heads: Object.values(sheets).map((s) => s.v.length), home: home.subs.map((f) => f.name) }));
+const MIME = { html: "text/html", js: "text/javascript", mjs: "text/javascript", css: "text/css", json: "application/json", wasm: "application/wasm", onnx: "application/octet-stream" };
+http.createServer((q, r) => {
+  const u = new URL(q.url, "http://x");
+  if (u.pathname === "/api") { let b = ""; q.on("data", (d) => (b += d)).on("end", () => { r.setHeader("content-type", "application/json"); r.end((q.method === "POST" ? ctx.doPost({ postData: { contents: b } }) : ctx.doGet()).t); }); return; }
+  if (u.pathname === "/debug") { r.setHeader("content-type", "application/json"); return r.end(JSON.stringify({ sheets: Object.fromEntries(Object.entries(sheets).map(([k, s]) => [k, s.v])), files: Object.keys(files) })); }
+  let f = path.join(ROOT, decodeURIComponent(u.pathname)); if (!f.startsWith(ROOT)) { r.statusCode = 403; return r.end(); } if (f.endsWith(path.sep)) f += "index.html";
+  fs.readFile(f, (e, d) => { if (e) { r.statusCode = 404; return r.end("Not found"); } r.setHeader("content-type", MIME[f.split(".").pop()] || "text/plain"); if (f.endsWith("config/surveys.json")) d = JSON.stringify({ ...JSON.parse(d), backend_url: `http://${q.headers.host}/api` }); r.end(d); });
+}).listen(PORT, () => console.log(`Survey       http://localhost:${PORT}/\nFacilitator  http://localhost:${PORT}/app/facilitator.html   passcode: practice`));

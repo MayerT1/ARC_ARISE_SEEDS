@@ -1,0 +1,21 @@
+{
+  "basemaps": [
+    {"id": "osm", "label": "Street map", "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "maxZoom": 19, "attribution": "© OpenStreetMap contributors"},
+    {"id": "topo", "label": "Topographic", "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}", "maxNativeZoom": 16, "maxZoom": 19, "attribution": "USGS The National Map"},
+    {"id": "imagery", "label": "Aerial photo", "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "maxZoom": 19, "attribution": "Imagery © Esri, Maxar, Earthstar Geographics"}
+  ],
+  "layers": [
+    {"id": "trails", "group": "On the ground", "label": "Existing trails and greenways", "kind": "trails", "on": true},
+    {"id": "roads", "group": "On the ground", "label": "Roads, streets and sidewalks", "kind": "roads"},
+    {"id": "public", "group": "On the ground", "label": "Public and protected land", "kind": "public", "on": true},
+    {"id": "parks", "group": "On the ground", "label": "Parks and walkable places", "kind": "parks"},
+    {"id": "towns", "group": "On the ground", "label": "Towns and recreation hubs", "kind": "towns", "on": true},
+    {"id": "zoning", "group": "On the ground", "label": "Zoning", "kind": "geojson", "file": "zoning.geojson", "missing": "no file supplied yet", "field": "zone"},
+    {"id": "landuse_hsv", "group": "On the ground", "label": "Huntsville land use 2023", "kind": "esri_map", "url": "https://maps.huntsvilleal.gov/server/rest/services/NaturalResources/LandUse2023/MapServer", "opacity": 0.6, "counties": ["01089"], "attribution": "City of Huntsville"},
+    {"id": "tcc", "group": "From satellites and aircraft", "label": "Tree canopy cover", "kind": "wms", "url": "https://www.mrlc.gov/geoserver/mrlc_display/wms", "params": {"layers": "nlcd_tcc_conus_2021_v2021-4"}, "opacity": 0.65, "legend": [["#ffffff", "0%"], ["#a9d3a3", ""], ["#1a7d1f", "100%"]], "attribution": "NLCD Tree Canopy Cover 2021, USFS / MRLC"},
+    {"id": "ndvi", "group": "From satellites and aircraft", "label": "Plant greenness (NDVI)", "kind": "esri_image", "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer", "rule": "NDVI_Color", "opacity": 0.65, "legend": [["#f7efc2", "Sparse"], ["#8fc06f", ""], ["#1b7a12", "Dense"]], "attribution": "USGS NAIP"},
+    {"id": "landcover", "group": "From satellites and aircraft", "label": "Land cover", "kind": "wms", "url": "https://www.mrlc.gov/geoserver/mrlc_display/wms", "params": {"layers": "NLCD_2021_Land_Cover_L48"}, "opacity": 0.6, "key": [["#68ab5f", "Forest"], ["#dcd939", "Pasture"], ["#ab6c28", "Crops"], ["#d99282", "Low development"], ["#ab0000", "High development"], ["#b8d9eb", "Woody wetland"]], "attribution": "NLCD 2021, MRLC"},
+    {"id": "terrain", "group": "From satellites and aircraft", "label": "Terrain shading", "kind": "esri_image", "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer", "rule": "Hillshade Gray", "opacity": 0.5, "attribution": "USGS 3DEP"},
+    {"id": "wetlands", "group": "From satellites and aircraft", "label": "Wetlands and streams", "kind": "esri_map", "url": "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer", "opacity": 0.8, "min_zoom": 12, "attribution": "USFWS National Wetlands Inventory"}
+  ]
+}

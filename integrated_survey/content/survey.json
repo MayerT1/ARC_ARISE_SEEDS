@@ -1,0 +1,834 @@
+{
+ "intro": {
+  "title": "Draw the greenbelt you would build",
+  "body": [
+   "You will draw your preferred greenbelt route on a map of your area, then answer a short set of questions matched to your role.",
+   "There are no wrong routes. Use what you know about the place."
+  ],
+  "consent_status": "DRAFT. Replace with the approved consent text after the IRB determination.",
+  "consent": [
+   "Taking part is voluntary. You can skip any question or stop at any time.",
+   "Your map and answers are saved under a letter (Person A, B, C), not your name.",
+   "Your map may be shown on the screen in this room during the discussion.",
+   "Your map settings, and any questions you type into the help box, are saved with your response."
+  ],
+  "agree": "I have read this and agree to take part"
+ },
+ "tracks": {
+  "A": "Governance and Infrastructure",
+  "B": "Commerce and Gateway Tourism",
+  "C": "Landowners, Ag and Forestry",
+  "D": "Technical and Extension Enablers"
+ },
+ "reasons": [
+  {
+   "v": "existing_trails",
+   "label": "Joins up existing trails"
+  },
+  {
+   "v": "public_land",
+   "label": "Stays on public or protected land"
+  },
+  {
+   "v": "forest",
+   "label": "Tree cover and forest"
+  },
+  {
+   "v": "water",
+   "label": "Rivers, streams or wetlands"
+  },
+  {
+   "v": "scenery",
+   "label": "Scenery and terrain"
+  },
+  {
+   "v": "towns",
+   "label": "Connects towns and businesses"
+  },
+  {
+   "v": "safety",
+   "label": "Safe, easy to reach"
+  },
+  {
+   "v": "low_cost",
+   "label": "Cheaper or easier to build"
+  },
+  {
+   "v": "avoid_private",
+   "label": "Avoids private land conflicts"
+  },
+  {
+   "v": "avoid_dev",
+   "label": "Avoids busy roads or development"
+  },
+  {
+   "v": "culture",
+   "label": "History or culture"
+  },
+  {
+   "v": "other",
+   "label": "Local knowledge not on the map"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "b1",
+   "num": 1,
+   "title": "About you",
+   "tracks": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "intro": "This decides which questions you see next.",
+   "questions": [
+    {
+     "id": "q1_2",
+     "num": "1.2",
+     "type": "single",
+     "required": true,
+     "role": true,
+     "text": "In your current role, how do you primarily engage with land use, conservation, or economic development in the corridor?",
+     "note": "Select one primary role.",
+     "options": [
+      {
+       "v": "decision",
+       "label": "Decision-maker / Policy Actor",
+       "sub": "Zoning, municipal budgets, permitting, county/state policy",
+       "track": "A"
+      },
+      {
+       "v": "funder",
+       "label": "Funder / Financial Partner",
+       "sub": "Grants, ARC/federal programs, philanthropy, capital allocation",
+       "track": "A"
+      },
+      {
+       "v": "implementer",
+       "label": "Implementing Partner",
+       "sub": "Parks, land trusts, utilities, conservation districts, trail construction",
+       "track": "A"
+      },
+      {
+       "v": "local",
+       "label": "Local Actor / Community & Tourism Org",
+       "sub": "CVBs, Chambers of Commerce, trail advocacy",
+       "track": "B"
+      },
+      {
+       "v": "beneficiary",
+       "label": "Beneficiary / Landowner / Industry",
+       "sub": "Farming, forestry, private landowners, local employers",
+       "ask": "q1_2b"
+      },
+      {
+       "v": "data",
+       "label": "Data Provider / Technical Enabler",
+       "sub": "Extension agents, academic researchers, GIS/EO analysts",
+       "track": "D"
+      }
+     ],
+     "help": "Pick the role you are speaking from today. If you wear several hats, choose the one that brought you here. Your choice only decides which questions come next."
+    },
+    {
+     "id": "q1_2b",
+     "num": "1.2b",
+     "type": "single",
+     "required": true,
+     "role": true,
+     "show_if": {
+      "q1_2": [
+       "beneficiary"
+      ]
+     },
+     "text": "Which is closer to your situation?",
+     "options": [
+      {
+       "v": "land",
+       "label": "I own, farm or manage land or timber",
+       "track": "C"
+      },
+      {
+       "v": "business",
+       "label": "I run or represent a business or industry group",
+       "track": "B"
+      }
+     ],
+     "help": "Landowners get the land and property questions. Businesses get the revenue and jobs questions."
+    },
+    {
+     "id": "q1_1",
+     "num": "1.1",
+     "type": "multi",
+     "text": "Which project sub-region and primary county(ies) does your organization represent?",
+     "note": "Select all that apply.",
+     "options": [
+      {
+       "v": "A1",
+       "label": "A1 Huntsville Metro: Madison AL"
+      },
+      {
+       "v": "A2",
+       "label": "A2 East Madison & Paint Rock Valley: Madison AL, Jackson AL"
+      },
+      {
+       "v": "A3",
+       "label": "A3 Lake Guntersville & Sand Mountain: Marshall AL"
+      },
+      {
+       "v": "A4",
+       "label": "A4 Scottsboro & NE Jackson: Jackson AL"
+      },
+      {
+       "v": "T1",
+       "label": "T1 Highland Rim: Franklin TN, Coffee TN"
+      },
+      {
+       "v": "T2",
+       "label": "T2 South Cumberland: Grundy TN, Marion TN"
+      },
+      {
+       "v": "T3",
+       "label": "T3 Sequatchie Valley & Fall Creek: Sequatchie TN, Bledsoe TN, Van Buren TN"
+      },
+      {
+       "v": "T4",
+       "label": "T4 Caney Fork & Center Hill: Warren TN, DeKalb TN"
+      },
+      {
+       "v": "regional",
+       "label": "Regional / Multi-County / Statewide Scope"
+      }
+     ],
+     "help": "Tick every area your organization works in, even if you only drew a map for one county today."
+    },
+    {
+     "id": "q1_3",
+     "num": "1.3",
+     "type": "group",
+     "text": "When making land-use, trail routing, or economic investment decisions in your county, what is your primary planning cycle, and where do current Earth Observation (EO) / land-cover datasets fall short?",
+     "parts": [
+      {
+       "id": "q1_3_cycle",
+       "type": "single",
+       "label": "Planning cycle",
+       "options": [
+        {
+         "v": "immediate",
+         "label": "Immediate / Operational (0–6 months)"
+        },
+        {
+         "v": "annual",
+         "label": "Annual Budget Cycle"
+        },
+        {
+         "v": "multi",
+         "label": "Multi-Year Master Plan (3–10 years)"
+        }
+       ]
+      },
+      {
+       "id": "q1_3_gaps",
+       "type": "multi",
+       "label": "Current data gaps (select all that apply)",
+       "options": [
+        {
+         "v": "parcel",
+         "label": "Parcel-level land value & tax base projections"
+        },
+        {
+         "v": "demand",
+         "label": "Visitor/recreation demand forecasts"
+        },
+        {
+         "v": "boundary",
+         "label": "High-resolution forest/wetland/ag boundary accuracy"
+        },
+        {
+         "v": "supply",
+         "label": "Supply-chain & local business multiplier estimates"
+        },
+        {
+         "v": "none",
+         "label": "None / Current data is sufficient"
+        }
+       ]
+      }
+     ],
+     "help": "Planning cycle means how far ahead you usually plan. Earth Observation data means maps made from satellites and aircraft, like the tree canopy layer you could switch on while drawing. Tell us what information you wish you had."
+    }
+   ],
+   "short": "About you"
+  },
+  {
+   "id": "b2",
+   "num": 2,
+   "title": "Budgets, infrastructure and local government",
+   "tracks": [
+    "A"
+   ],
+   "questions": [
+    {
+     "id": "q2_1",
+     "num": "2.1",
+     "type": "rank",
+     "text": "From your agency’s perspective, rank the following policy priorities for the Greenbelt Corridor from 1 (Highest Priority) to 5 (Lowest Priority).",
+     "note": "Tap them in order, most important first. Tap again to remove.",
+     "options": [
+      {
+       "v": "green",
+       "label": "Expanding public green space, trail connectivity, and outdoor recreation"
+      },
+      {
+       "v": "business",
+       "label": "Stimulating local business revenue, tourism, and job creation in transitional/distressed counties"
+      },
+      {
+       "v": "working",
+       "label": "Protecting working agricultural and timberlands from urban sprawl (competing landscapes)"
+      },
+      {
+       "v": "afford",
+       "label": "Preserving municipal affordability and minimizing local tax burdens"
+      },
+      {
+       "v": "water",
+       "label": "Stormwater mitigation, watershed protection, and environmental upgrading"
+      }
+     ],
+     "help": "If you could only fund one of these, which would come first? Then second, and so on. “Transitional” and “distressed” are federal labels for how a county’s economy is doing."
+    },
+    {
+     "id": "q2_2",
+     "num": "2.2",
+     "type": "single",
+     "text": "What is your organization’s expected annual budget allocation or grant matching capacity (in USD) for greenbelt infrastructure, trail maintenance, or conservation easements over the next 5 years?",
+     "options": [
+      {
+       "v": "0",
+       "label": "$0 (Advisory/Policy role only)"
+      },
+      {
+       "v": "1_50k",
+       "label": "$1 – $50,000"
+      },
+      {
+       "v": "50_250k",
+       "label": "$50,001 – $250,000"
+      },
+      {
+       "v": "250k_1m",
+       "label": "$250,001 – $1,000,000"
+      },
+      {
+       "v": "gt1m",
+       "label": "Over $1,000,000"
+      }
+     ],
+     "help": "A rough yearly figure is fine. This is not a commitment. Grant matching is money your organization puts in so a grant will pay the rest."
+    },
+    {
+     "id": "q2_3",
+     "num": "2.3",
+     "type": "single",
+     "map": true,
+     "text": "How will the greenbelt corridor affect infrastructure demand and population management in your jurisdiction?",
+     "options": [
+      {
+       "v": "reduce",
+       "label": "Reduces sprawl by concentrating recreation and growth along planned nodes"
+      },
+      {
+       "v": "increase",
+       "label": "Increases pressure on local roads, utilities, and emergency services"
+      },
+      {
+       "v": "neutral",
+       "label": "Neutral / Minimal impact on municipal service costs"
+      }
+     ],
+     "help": "Would the route make it easier to steer growth, or add work for roads, utilities and emergency crews? “Nodes” are planned places such as trailheads and town centers."
+    },
+    {
+     "id": "q2_4",
+     "num": "2.4",
+     "type": "single",
+     "map": true,
+     "text": "Over a 5-to-10-year horizon, what net percentage change in local municipal/county tax receipts (combined sales + property tax) do you project within 1 mile of the corridor?",
+     "options": [
+      {
+       "v": "dec",
+       "label": "Decrease"
+      },
+      {
+       "v": "zero",
+       "label": "No change"
+      },
+      {
+       "v": "1_5",
+       "label": "+1% to +5%"
+      },
+      {
+       "v": "6_15",
+       "label": "+6% to +15%"
+      },
+      {
+       "v": "gt15",
+       "label": "More than +15%"
+      }
+     ],
+     "help": "Think of the strip of land within a mile of the route. Five to ten years after it opens, would the sales and property taxes collected there go down, stay the same, or go up? A best guess is fine."
+    }
+   ],
+   "short": "Budgets"
+  },
+  {
+   "id": "b3",
+   "num": 3,
+   "title": "Business, tourism and jobs",
+   "tracks": [
+    "B",
+    "A"
+   ],
+   "questions": [
+    {
+     "id": "q3_1",
+     "num": "3.1",
+     "type": "multi",
+     "max": 3,
+     "text": "Which local sectors in your county will experience the largest gains in GDP per worker and employment from the greenbelt corridor?",
+     "note": "Select up to 3.",
+     "options": [
+      {
+       "v": "accom",
+       "label": "Accommodation & Food Services (lodging, restaurants, outfitters)"
+      },
+      {
+       "v": "retail",
+       "label": "Retail Trade & Local Artisans / Farm Stands"
+      },
+      {
+       "v": "ag",
+       "label": "Agriculture, Forestry"
+      },
+      {
+       "v": "real",
+       "label": "Real Estate, Construction & Land Development"
+      },
+      {
+       "v": "arts",
+       "label": "Arts, Entertainment & Heritage/Event Tourism"
+      }
+     ],
+     "help": "“GDP per worker” is the value each worker produces. In plain terms: which kinds of local business would gain the most?"
+    },
+    {
+     "id": "q3_2",
+     "num": "3.2",
+     "type": "group",
+     "text": "Based on your organization’s tourism or chamber data, what is the average daily expenditure per out-of-county visitor in your area, and what percentage increase in annual visitation do you anticipate once the corridor connects?",
+     "parts": [
+      {
+       "id": "q3_2_spend",
+       "type": "number",
+       "label": "Estimated average daily spend per visitor",
+       "prefix": "$",
+       "min": 0,
+       "max": 5000
+      },
+      {
+       "id": "q3_2_visits",
+       "type": "single",
+       "label": "Expected visitation increase",
+       "options": [
+        {
+         "v": "0_5",
+         "label": "0–5%"
+        },
+        {
+         "v": "6_15",
+         "label": "6–15%"
+        },
+        {
+         "v": "16_30",
+         "label": "16–30%"
+        },
+        {
+         "v": "gt30",
+         "label": "More than 30%"
+        }
+       ]
+      }
+     ],
+     "help": "Part one: roughly what one visitor from outside the county spends in a day on food, gas, lodging and shopping. Part two: how many more visitors you would expect once the route is connected. Skip it if you have no basis for a guess."
+    },
+    {
+     "id": "q3_3",
+     "num": "3.3",
+     "type": "matrix",
+     "text": "How do you expect business relationships among local suppliers, agricultural processors, distributors, and service providers to change?",
+     "note": "1 = Strongly Disagree, 5 = Strongly Agree.",
+     "rows": [
+      {
+       "id": "q3_3_a",
+       "label": "Local restaurants, retailers, and outfitters will source more goods from regional farms and producers (reducing regional imports)."
+      },
+      {
+       "id": "q3_3_b",
+       "label": "Shared marketing and trail-town networks across county lines (AL–TN) will increase cross-border customer traffic."
+      },
+      {
+       "id": "q3_3_c",
+       "label": "Businesses in distressed/at-risk counties (e.g., Grundy, Bledsoe, Van Buren, DeKalb, Sequatchie, Warren) will gain new market access to Huntsville Metro visitors."
+      }
+     ],
+     "help": "Three statements about who buys from whom: local businesses buying from nearby farms, towns marketing themselves together, and smaller counties reaching Huntsville customers. Say how much you agree with each."
+    },
+    {
+     "id": "q3_4",
+     "num": "3.4",
+     "type": "group",
+     "text": "Within your sector/membership, what net change in full-time equivalent (FTE) jobs and average worker earnings do you anticipate over the next 5 years due to corridor development?",
+     "parts": [
+      {
+       "id": "q3_4_fte",
+       "type": "single",
+       "label": "FTE employment change",
+       "options": [
+        {
+         "v": "dec",
+         "label": "Decrease"
+        },
+        {
+         "v": "zero",
+         "label": "No change"
+        },
+        {
+         "v": "1_5",
+         "label": "+1% to +5%"
+        },
+        {
+         "v": "6_15",
+         "label": "+6% to +15%"
+        },
+        {
+         "v": "gt15",
+         "label": "More than +15%"
+        }
+       ]
+      },
+      {
+       "id": "q3_4_earn",
+       "type": "single",
+       "label": "Worker earnings change",
+       "options": [
+        {
+         "v": "dec",
+         "label": "Decrease"
+        },
+        {
+         "v": "zero",
+         "label": "No change"
+        },
+        {
+         "v": "1_5",
+         "label": "+1% to +5%"
+        },
+        {
+         "v": "6_15",
+         "label": "+6% to +15%"
+        },
+        {
+         "v": "gt15",
+         "label": "More than +15%"
+        }
+       ]
+      }
+     ],
+     "help": "FTE counts jobs by hours: two half-time jobs equal one FTE. “Net” means jobs gained minus jobs lost. Count only changes you think the corridor would cause."
+    }
+   ],
+   "short": "Business"
+  },
+  {
+   "id": "b4",
+   "num": 4,
+   "title": "Land, property values and working lands",
+   "tracks": [
+    "C",
+    "D"
+   ],
+   "questions": [
+    {
+     "id": "q4_1",
+     "num": "4.1",
+     "type": "group",
+     "map": true,
+     "text": "For the landowners or acreage your organization represents (or your own institutional/private land), what is the primary current land use and expected 5–10 year trajectory?",
+     "parts": [
+      {
+       "id": "q4_1_use",
+       "type": "multi",
+       "label": "Current land use",
+       "options": [
+        {
+         "v": "crops",
+         "label": "Cultivated Crops"
+        },
+        {
+         "v": "pasture",
+         "label": "Pasture/Hay"
+        },
+        {
+         "v": "timber",
+         "label": "Working Timber/Forest"
+        },
+        {
+         "v": "cons",
+         "label": "Conservation/Recreation"
+        },
+        {
+         "v": "dev",
+         "label": "Residential/Commercial"
+        }
+       ]
+      },
+      {
+       "id": "q4_1_shift",
+       "type": "single",
+       "label": "Expected shift if the greenbelt is built",
+       "options": [
+        {
+         "v": "remain",
+         "label": "Remain in current ag/forestry use"
+        },
+        {
+         "v": "easement",
+         "label": "Enroll in conservation easement / trail right-of-way"
+        },
+        {
+         "v": "agri",
+         "label": "Diversify into agritourism / farm-to-table"
+        },
+        {
+         "v": "sell",
+         "label": "Subdivide / sell for residential or commercial development"
+        }
+       ]
+      }
+     ],
+     "help": "First say how the land is used now. Then say what you think would happen to it if the greenbelt were built. If you work with many landowners, answer for the typical one."
+    },
+    {
+     "id": "q4_2",
+     "num": "4.2",
+     "type": "multi",
+     "map": true,
+     "text": "In the past 24 months or anticipated over the next 5 years, what land-network transactions are occurring near proposed corridor routes?",
+     "note": "Select all that apply.",
+     "options": [
+      {
+       "v": "buy",
+       "label": "Buying or selling parcels for recreational/second-home use"
+      },
+      {
+       "v": "lease",
+       "label": "Renting or leasing farmland/timberland to neighboring operators"
+      },
+      {
+       "v": "share",
+       "label": "Sharing equipment, processing, or distribution infrastructure with neighbors"
+      },
+      {
+       "v": "easement",
+       "label": "Negotiating trail easements or right-of-way access"
+      }
+     ],
+     "help": "“Land-network transactions” means the deals neighbors make over land: sales, leases, shared equipment, or access agreements. Tick what you have seen or expect to see near the route."
+    },
+    {
+     "id": "q4_3",
+     "num": "4.3",
+     "type": "group",
+     "map": true,
+     "text": "By what percentage do you expect market land values (per acre) to change for properties immediately adjacent to (within 0.5 miles) vs. further from (1–5 miles) the greenbelt corridor?",
+     "parts": [
+      {
+       "id": "q4_3_near",
+       "type": "single",
+       "label": "Within 0.5 miles",
+       "options": [
+        {
+         "v": "dec",
+         "label": "Decrease"
+        },
+        {
+         "v": "zero",
+         "label": "0%"
+        },
+        {
+         "v": "1_5",
+         "label": "+1% to +5%"
+        },
+        {
+         "v": "6_15",
+         "label": "+6% to +15%"
+        },
+        {
+         "v": "16_25",
+         "label": "+16% to +25%"
+        },
+        {
+         "v": "gt25",
+         "label": "More than +25%"
+        }
+       ]
+      },
+      {
+       "id": "q4_3_far",
+       "type": "single",
+       "label": "1 to 5 miles away",
+       "options": [
+        {
+         "v": "dec",
+         "label": "Decrease"
+        },
+        {
+         "v": "zero",
+         "label": "0%"
+        },
+        {
+         "v": "1_5",
+         "label": "+1% to +5%"
+        },
+        {
+         "v": "6_15",
+         "label": "+6% to +15%"
+        },
+        {
+         "v": "16_25",
+         "label": "+16% to +25%"
+        },
+        {
+         "v": "gt25",
+         "label": "More than +25%"
+        }
+       ]
+      }
+     ],
+     "help": "Would land right beside the route sell for more, less or the same per acre? What about land a few miles away? Economists call this difference a “hedonic premium”."
+    },
+    {
+     "id": "q4_4",
+     "num": "4.4",
+     "type": "matrix",
+     "text": "Rate your agreement with the following impacts on working lands.",
+     "note": "1 = Strongly Disagree, 5 = Strongly Agree.",
+     "rows": [
+      {
+       "id": "q4_4_a",
+       "label": "Trail visitors will create manageable impacts (trespassing, litter, liability) if proper buffer fencing and signage are funded."
+      },
+      {
+       "id": "q4_4_b",
+       "label": "The corridor will reduce agricultural/timberland fragmentation by offering conservation easement alternatives to urban sprawl."
+      },
+      {
+       "id": "q4_4_c",
+       "label": "Water quality, soil retention, and wildlife habitat on adjacent farms/forests will measurably improve."
+      }
+     ],
+     "help": "“Fragmentation” is when large farms or forests get split into small pieces. A conservation easement is a legal agreement that limits development while the owner keeps the land. Say how much you agree with each statement."
+    }
+   ],
+   "short": "Land"
+  },
+  {
+   "id": "b5",
+   "num": 5,
+   "title": "What it is worth to you",
+   "tracks": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "questions": [
+    {
+     "id": "q5_1",
+     "num": "5.1",
+     "type": "single",
+     "text": "How would you rate the overall impact of the greenbelt corridor on regional Quality of Life (health, recreation access, environmental upgrading, and educational/outdoor learning opportunities)?",
+     "options": [
+      {
+       "v": "vneg",
+       "label": "Very Negative"
+      },
+      {
+       "v": "neg",
+       "label": "Somewhat Negative"
+      },
+      {
+       "v": "neu",
+       "label": "Neutral"
+      },
+      {
+       "v": "pos",
+       "label": "Somewhat Positive"
+      },
+      {
+       "v": "vpos",
+       "label": "Very Positive"
+      }
+     ],
+     "help": "Taking everything together, would the corridor make life in the region worse, better, or about the same?"
+    },
+    {
+     "id": "q5_2",
+     "num": "5.2",
+     "type": "wtp",
+     "text": "Paying for the corridor",
+     "scenario": [
+      "Developing, connecting, and maintaining the 12-county Greenbelt Corridor, preserving forest/wetland buffers, building multi-use trails, and supporting gateway towns requires dedicated local matching funds alongside federal/state grants.",
+      "Suppose this funding were secured via a dedicated local conservation/infrastructure bond or annual household/organizational fee guaranteed to stay within your county."
+     ],
+     "bids": [
+      15,
+      35,
+      65,
+      100,
+      150,
+      250
+     ],
+     "ask": "Would you (or your household/organization) vote YES to support the Greenbelt Corridor if it costs ${bid} per year for the next 10 years?",
+     "why": "What is the primary reason you would not pay ${bid} per year?",
+     "why_options": [
+      {
+       "v": "afford",
+       "label": "I cannot afford this amount given current personal/organizational finances"
+      },
+      {
+       "v": "vehicle",
+       "label": "I support the corridor, but believe state/federal grants or tourism taxes, not local residents, should pay"
+      },
+      {
+       "v": "zero",
+       "label": "I do not believe the greenbelt corridor provides sufficient economic or environmental benefits"
+      }
+     ],
+     "max": "What is the maximum annual amount you would be willing to pay per year for 10 years to ensure the Greenbelt Corridor is completed?",
+     "help": "This is a “what if” question. Nobody will bill you. It is about the whole 12-county corridor, not just the route you drew. Different people are shown different amounts on purpose. Answer as if you really had to pay it out of your own budget."
+    },
+    {
+     "id": "q5_3",
+     "num": "5.3",
+     "type": "followup",
+     "text": "May our research team contact your organization 12–24 months post-implementation to evaluate actual vs. expected economic, land-use, and tourism outcomes?",
+     "help": "If you say yes, we keep your email in a separate list so we can ask later how things turned out."
+    }
+   ],
+   "short": "Value"
+  }
+ ]
+}
