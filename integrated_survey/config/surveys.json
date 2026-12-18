@@ -1,7 +1,7 @@
 {
   "title": "SEEDS Greenbelt Corridor Survey",
   "status": "pilot",
-  "backend_url": "",
+  "backend_url": "https://script.google.com/macros/s/AKfycbyRiRcFxQU0cg7N5AKoo2emHx-SmhgDtmOZKZc2jhgAL77TdSFWaKS6iBUpkCTJjYv0/exec",
   "autosave_seconds": 8,
   "sessions": [
     {"id": "demo", "label": "Demo / practice"},
