@@ -106,7 +106,7 @@
       "links": [
         {
           "label": "Intro slides",
-          "url": "https://claude.ai/artifact/GhsJEXKxDnhc8KzYY4ACBc"
+          "url": "https://docs.google.com/presentation/d/1VABPZI9uwzcgjAm8pwHf5ytjnmCPAwFtMmRCFPHo3MI/edit"
         }
       ]
     },
@@ -154,7 +154,7 @@
       "start": "10:05",
       "end": "10:50",
       "title": "Deliverables Wall: build the roadmap",
-      "lead": "ACI and LTNAL facilitate",
+      "lead": "UAH",
       "format": "Working session",
       "outcomes": [
         "O1",
@@ -234,7 +234,7 @@
       "links": [
         {
           "label": "Vision slides",
-          "url": "https://docs.google.com/presentation/d/1VABPZI9uwzcgjAm8pwHf5ytjnmCPAwFtMmRCFPHo3MI/edit?usp=sharing"
+          "url": "https://docs.google.com/presentation/d/1VABPZI9uwzcgjAm8pwHf5ytjnmCPAwFtMmRCFPHo3MI/edit"
         }
       ]
     },
@@ -280,11 +280,7 @@
     },
     {
       "label": "Intro slides",
-      "url": "https://claude.ai/artifact/GhsJEXKxDnhc8KzYY4ACBc"
-    },
-    {
-      "label": "Vision slides",
-      "url": "https://docs.google.com/presentation/d/1VABPZI9uwzcgjAm8pwHf5ytjnmCPAwFtMmRCFPHo3MI/edit?usp=sharing"
+      "url": "https://docs.google.com/presentation/d/1VABPZI9uwzcgjAm8pwHf5ytjnmCPAwFtMmRCFPHo3MI/edit"
     },
     {
       "label": "Deliverables Wall handout (PDF)",
