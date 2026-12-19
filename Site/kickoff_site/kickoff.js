@@ -37,7 +37,8 @@
   $("#agenda-tbl").innerHTML = `<thead><tr><th>Time</th><th>Session</th><th>Lead</th><th>Type</th><th>Builds</th></tr></thead><tbody>${(S.agenda || []).map((a) => `
     <tr class="k-${cls(a.format)}">
       <td class="t"><b>${esc(a.start)}</b>${a.end ? `–${esc(a.end)}` : ""}</td>
-      <td class="s"><b>${esc(a.title)}</b>${a.detail ? `<p>${esc(a.detail)}</p>` : ""}${(a.links || []).length
+      <td class="s"><b>${esc(a.title)}</b>${a.detail ? `<p>${esc(a.detail)}</p>` : ""}${(a.list || []).length
+        ? `<ol class="alist">${a.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}${(a.links || []).length
         ? `<p class="alinks">${a.links.map((l) => `<a href="${esc(l.url)}"${ext(l.url)}>${esc(l.label)}</a>`).join("")}</p>` : ""}</td>
       <td class="who">${esc(a.lead)}</td>
       <td><span class="fmt ${cls(a.format)}">${esc(a.format)}</span></td>

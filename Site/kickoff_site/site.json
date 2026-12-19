@@ -8,7 +8,7 @@
     "where": "Spencer Hall 164, University of the South, Sewanee, TN",
     "join_link": null,
     "hosts": "Appalachian Conservation Institute (lead) with the Land Trust of North Alabama, the University of Alabama in Huntsville and the University of the South, Sewanee",
-    "updated": "2026-12-18"
+    "updated": "2026-12-19"
   },
   "outcomes": [
     {
@@ -84,14 +84,25 @@
   "agenda": [
     {
       "start": "9:00",
+      "end": "9:10",
+      "title": "Opening remarks",
+      "lead": "ACI",
+      "format": "Plenary",
+      "outcomes": [
+        "O1"
+      ],
+      "detail": "Welcome, why SEEDS, and what we want to leave with today."
+    },
+    {
+      "start": "9:10",
       "end": "9:20",
-      "title": "Welcome, introductions and why SEEDS",
+      "title": "Introductions",
       "lead": "UAH",
       "format": "Plenary",
       "outcomes": [
         "O1"
       ],
-      "detail": "Welcome and round of introductions, then the project vision, goals and each party's tasks.",
+      "detail": "Round of introductions: who is here, from which partner, and their role on SEEDS.",
       "links": [
         {
           "label": "Intro slides",
@@ -101,7 +112,25 @@
     },
     {
       "start": "9:20",
-      "end": "9:40",
+      "end": "9:30",
+      "title": "The deliverables",
+      "lead": "UAH",
+      "format": "Briefing",
+      "outcomes": [
+        "O1",
+        "O2"
+      ],
+      "detail": "The four final deliverables in the proposal, rolled out February–April 2028 with ACI coordinating:",
+      "list": [
+        "Feasibility Study and Greenbelt Corridor Plan for all 12 counties (UAH technical work, with LTNAL conservation priorities)",
+        "Geo-AI decision-support prototype (UAH)",
+        "Community Engagement and Workforce Development Plan (ACI with LTNAL; Sewanee for STEAM and workforce)",
+        "Economic Impact Assessment (UAH)"
+      ]
+    },
+    {
+      "start": "9:30",
+      "end": "9:50",
       "title": "Subawards and reporting",
       "lead": "ACI",
       "format": "Briefing",
@@ -111,27 +140,8 @@
       "detail": "ACI gives the subaward update and walks every party through reporting requirements and timelines."
     },
     {
-      "start": "9:40",
-      "end": "10:25",
-      "title": "Build the roadmap",
-      "lead": "ACI and LTNAL facilitate",
-      "format": "Working session",
-      "outcomes": [
-        "O2"
-      ],
-      "detail": "Sequence every task and county engagement, January 2027 to April 2028, and mark the dependencies between partners."
-    },
-    {
-      "start": "10:25",
-      "end": "10:35",
-      "title": "Break",
-      "lead": "",
-      "format": "Break",
-      "outcomes": []
-    },
-    {
-      "start": "10:35",
-      "end": "10:50",
+      "start": "9:50",
+      "end": "10:05",
       "title": "Open dialogue",
       "lead": "All partners",
       "format": "Discussion",
@@ -141,8 +151,34 @@
       "detail": "Questions about what each party is doing and how the pieces fit. We draft answers and open items on flip charts in the room."
     },
     {
+      "start": "10:05",
+      "end": "10:50",
+      "title": "Deliverables Wall: build the roadmap",
+      "lead": "ACI and LTNAL facilitate",
+      "format": "Working session",
+      "outcomes": [
+        "O1",
+        "O2"
+      ],
+      "detail": "Standing at four flip charts, one per deliverable, each partner maps the steps to finish it, January 2027 to April 2028, with colored sticky notes. We mark hand-offs between partners and flag gaps and risks.",
+      "links": [
+        {
+          "label": "Session handout (PDF)",
+          "url": "files/Deliverables_Wall_handout.pdf"
+        }
+      ]
+    },
+    {
       "start": "10:50",
-      "end": "11:40",
+      "end": "11:00",
+      "title": "Break",
+      "lead": "",
+      "format": "Break",
+      "outcomes": []
+    },
+    {
+      "start": "11:00",
+      "end": "11:50",
       "title": "Integrated survey: demo and facilitator training",
       "lead": "UAH",
       "format": "Training",
@@ -175,8 +211,8 @@
       ]
     },
     {
-      "start": "11:40",
-      "end": "12:05",
+      "start": "11:50",
+      "end": "12:15",
       "title": "How we run the project: reporting and re-engagement",
       "lead": "ACI",
       "format": "Working session",
@@ -186,15 +222,21 @@
       "detail": "Agree the meeting rhythm, shared workspaces and the cycle for returning to each county."
     },
     {
-      "start": "12:05",
+      "start": "12:15",
       "end": "12:45",
       "title": "Beyond 18 months: the implementation vision",
-      "lead": "All partners; UAH facilitates",
+      "lead": "UAH",
       "format": "Discussion",
       "outcomes": [
         "O4"
       ],
-      "detail": "Write the 2030 headline for the corridor, then work back to priority project types and the funding streams to pursue."
+      "detail": "Where the corridor could be by 2030, the priority project types that get us there, and the funding streams to pursue.",
+      "links": [
+        {
+          "label": "Vision slides",
+          "url": "https://docs.google.com/presentation/d/1VABPZI9uwzcgjAm8pwHf5ytjnmCPAwFtMmRCFPHo3MI/edit?usp=sharing"
+        }
+      ]
     },
     {
       "start": "12:45",
@@ -239,6 +281,14 @@
     {
       "label": "Intro slides",
       "url": "https://claude.ai/artifact/GhsJEXKxDnhc8KzYY4ACBc"
+    },
+    {
+      "label": "Vision slides",
+      "url": "https://docs.google.com/presentation/d/1VABPZI9uwzcgjAm8pwHf5ytjnmCPAwFtMmRCFPHo3MI/edit?usp=sharing"
+    },
+    {
+      "label": "Deliverables Wall handout (PDF)",
+      "url": "files/Deliverables_Wall_handout.pdf"
     },
     {
       "label": "Integrated survey overview",
